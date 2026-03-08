@@ -1,0 +1,921 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FaceClient</title>
+  <style>
+    :root {
+      --bg-main: #06090f;
+      --bg-glow-1: #1f2d55;
+      --bg-glow-2: #15233d;
+      --card: rgba(16, 22, 34, 0.58);
+      --card-strong: rgba(14, 20, 31, 0.8);
+      --text: #eff4ff;
+      --muted: #9baacf;
+      --accent: #4ea1ff;
+      --accent-2: #7cc0ff;
+      --border: rgba(140, 178, 255, 0.2);
+      --ok: #57d68d;
+      --danger: #ff6b8c;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      color: var(--text);
+      background: radial-gradient(900px 500px at 15% 10%, var(--bg-glow-1) 0%, transparent 55%),
+                  radial-gradient(700px 500px at 90% 90%, var(--bg-glow-2) 0%, transparent 60%),
+                  var(--bg-main);
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      min-height: calc(100vh - 40px);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .glass {
+      background: var(--card);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 16px;
+      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.35);
+    }
+
+    .topbar {
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand { font-size: 1.5rem; font-weight: 800; letter-spacing: 0.5px; color: var(--accent-2); }
+    .menu { list-style: none; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .menu a {
+      text-decoration: none;
+      color: var(--muted);
+      font-weight: 600;
+      padding: 10px 14px;
+      border-radius: 10px;
+      transition: 0.22s ease;
+      display: inline-block;
+    }
+
+    .menu a:hover, .menu a.active {
+      background: rgba(78, 161, 255, 0.18);
+      color: #fff;
+      transform: translateY(-1px);
+    }
+
+    .hero, .section { margin-top: 22px; padding: 34px 26px; }
+    .page { display: none; }
+    .page.active { display: block; }
+    .hero h1, .section h2 { font-size: clamp(1.5rem, 2.8vw, 2.25rem); margin-bottom: 10px; }
+    .hero p, .section p { color: var(--muted); max-width: 760px; line-height: 1.55; }
+
+    .roles-grid {
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .role-card {
+      background: var(--card-strong);
+      border: 1px solid var(--border);
+      color: #d9e8ff;
+      padding: 14px;
+      border-radius: 12px;
+    }
+
+    .role-title { font-weight: 700; margin-bottom: 8px; letter-spacing: 0.2px; }
+    .role-desc { color: var(--muted); font-size: 0.95rem; line-height: 1.45; }
+
+    .contacts {
+      margin-top: 18px;
+      display: grid;
+      gap: 10px;
+      max-width: 520px;
+    }
+
+    .contact-item {
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--card-strong);
+      border: 1px solid var(--border);
+      color: #d8e4ff;
+    }
+
+    .account-wrap {
+      margin-top: 18px;
+      display: grid;
+      gap: 14px;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    }
+
+    .panel {
+      background: rgba(12, 20, 32, 0.95);
+      border: 1px solid rgba(71, 101, 146, 0.5);
+      border-radius: 12px;
+      padding: 14px;
+      position: relative;
+    }
+
+    .profile-top {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .avatar {
+      width: 92px;
+      height: 92px;
+      border-radius: 14px;
+      object-fit: cover;
+      border: 2px solid rgba(132, 164, 214, 0.35);
+      background: #111827;
+    }
+
+    .profile-meta { display: grid; gap: 4px; }
+    .nick { font-size: 1.05rem; font-weight: 700; color: #f3f8ff; }
+    .status-line { color: #9cb0d6; font-size: 0.9rem; }
+
+    .role-line { margin: 6px 0 10px; color: #dce8ff; font-weight: 700; font-size: 0.92rem; }
+
+    .roles-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+
+    .role-badge {
+      background: rgba(22, 33, 52, 0.9);
+      border: 1px solid rgba(125, 158, 212, 0.35);
+      border-radius: 999px;
+      padding: 6px 8px 6px 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #e9f1ff;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transform-style: preserve-3d;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .role-badge:hover {
+      transform: perspective(600px) rotateX(8deg) translateY(-2px) scale(1.03);
+      box-shadow: 0 10px 18px rgba(0, 0, 0, 0.35);
+      border-color: rgba(180, 210, 255, 0.65);
+    }
+
+    .role-remove {
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.06);
+      color: #ffffff;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      line-height: 14px;
+      font-size: 12px;
+      cursor: pointer;
+      opacity: 0;
+      transform: scale(0.85);
+      transition: opacity 0.2s ease, transform 0.2s ease, background 0.2s ease;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .role-badge:hover .role-remove {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .role-remove:hover {
+      background: rgba(255, 80, 120, 0.5);
+      border-color: rgba(255, 140, 170, 0.7);
+    }
+
+    .role-badge.role-titan { color: #ffdf9d; border-color: rgba(255, 210, 120, 0.6); background: rgba(90, 63, 13, 0.35); }
+    .role-badge.role-top1 { color: #ffffff; border-color: rgba(255, 255, 255, 0.8); background: rgba(80, 80, 80, 0.45); }
+    .role-badge.role-admin { color: #ffc4d2; border-color: rgba(255, 107, 140, 0.65); background: rgba(98, 26, 43, 0.4); }
+    .role-badge.role-legend { color: #ffd4ff; border-color: rgba(220, 120, 255, 0.65); background: rgba(79, 24, 97, 0.45); }
+    .role-badge.role-support { color: #b9ffe6; border-color: rgba(82, 228, 175, 0.65); background: rgba(19, 88, 64, 0.45); }
+    .role-badge.role-moderator { color: #c7d9ff; border-color: rgba(126, 162, 255, 0.65); background: rgba(33, 56, 112, 0.42); }
+    .role-badge.role-helper { color: #c2fff5; border-color: rgba(101, 240, 214, 0.62); background: rgba(21, 94, 86, 0.42); }
+    .role-badge.role-killua { color: #ffe0f3; border-color: rgba(255, 150, 213, 0.64); background: rgba(111, 32, 84, 0.45); }
+    .role-badge.role-owner { color: #ffd6a1; border-color: rgba(255, 184, 84, 0.68); background: rgba(109, 66, 12, 0.45); }
+    .role-badge.role-lead { color: #ffd0d0; border-color: rgba(255, 129, 129, 0.66); background: rgba(106, 30, 30, 0.45); }
+    .role-badge.role-curator { color: #d6d0ff; border-color: rgba(167, 145, 255, 0.66); background: rgba(61, 41, 114, 0.46); }
+    .role-badge.role-booster { color: #fff5b8; border-color: rgba(255, 231, 123, 0.66); background: rgba(94, 80, 19, 0.45); }
+    .role-badge.role-media { color: #c8f0ff; border-color: rgba(125, 212, 255, 0.64); background: rgba(24, 76, 102, 0.45); }
+    .role-badge.role-dev { color: #d5ffd3; border-color: rgba(132, 236, 126, 0.65); background: rgba(35, 96, 38, 0.45); }
+    .role-badge.role-vipka { color: #ffe6a6; border-color: rgba(255, 208, 109, 0.68); background: rgba(104, 78, 18, 0.45); }
+
+    .label { display: block; font-size: 0.9rem; color: var(--muted); margin-bottom: 6px; }
+    .input {
+      width: 100%;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 10px 12px;
+      outline: none;
+      margin-bottom: 10px;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: rgba(78, 161, 255, 0.16);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 10px 12px;
+      cursor: pointer;
+      font-weight: 600;
+      margin-right: 8px;
+      margin-top: 4px;
+    }
+
+    .btn:hover { background: rgba(78, 161, 255, 0.28); }
+    .btn-danger { background: rgba(255, 107, 140, 0.12); }
+
+    .file-input-hidden { display: none; }
+    .file-picker-btn { margin-bottom: 10px; }
+
+    .status { margin-top: 8px; font-size: 0.92rem; color: var(--muted); }
+    .status.ok { color: var(--ok); }
+    .status.error { color: var(--danger); }
+    .hidden { display: none; }
+
+    .admin-drawer {
+      margin-top: 14px;
+      border-top: 1px solid rgba(125, 158, 212, 0.25);
+      padding-top: 12px;
+    }
+
+    .admin-toggle {
+      width: 100%;
+      margin-bottom: 8px;
+      text-align: left;
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .admin-panel {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transform: translateY(10px);
+      transition: max-height 0.35s ease, opacity 0.28s ease, transform 0.28s ease;
+    }
+
+    .admin-panel.open {
+      max-height: 450px;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .admin-title {
+      font-size: 0.92rem;
+      color: #cfe0ff;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .footer {
+      margin-top: auto;
+      text-align: center;
+      color: #8d8d8d;
+      font-size: 0.9rem;
+      line-height: 1.6;
+      user-select: none;
+      padding-top: 24px;
+    }
+
+    .footer-top { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+
+    .staff-icon { width: 16px; height: 16px; fill: #ffffff; display: none; }
+    .staff-icon.show { display: inline-block; }
+
+    
+    .top-logout {
+      margin-left: 0;
+      border: 1px solid rgba(255, 107, 140, 0.65);
+      background: rgba(255, 107, 140, 0.2);
+      color: #ff6b8c;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 18px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: 0.2s ease;
+    }
+
+    .top-logout:hover {
+      background: rgba(255, 107, 140, 0.35);
+      transform: translateY(-1px);
+    }    @media (max-width: 760px) {
+      .topbar { flex-direction: column; align-items: flex-start; }
+      .hero, .section { padding: 26px 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar glass">
+      <div class="brand">FaceClient</div>
+      <nav>
+        <ul class="menu">
+          <li><a class="active" href="#home" data-page="home">Главная</a></li>
+          <li><a href="#features" data-page="features">Возможности</a></li>
+          <li><a href="#contacts" data-page="contacts">Контакты</a></li>
+          <li><a href="#account" data-page="account">Аккаунт</a></li>
+          <li><button id="topLogoutBtn" class="top-logout hidden" type="button" title="Выйти" aria-label="Выйти">⎋</button></li>
+          <li id="adminMenuItem" class="hidden"><a href="#admin" data-page="admin">Админ</a></li>
+        </ul>
+      </nav></header>
+
+    <section class="hero glass page active" id="home" style="text-align:center; padding:58px 26px;">
+      <h1 style="font-size:clamp(2rem,4vw,3.4rem); letter-spacing:0.8px;">FaceClient</h1>
+      <p style="margin:10px auto 0; max-width:620px; font-size:1.02rem; color:#b8c8e8;">Локальный клиент для профиля и ролей, где все просто, быстро и под твоим контролем.</p>
+    </section>
+
+    <section class="section glass page" id="features">
+      <h2>Возможности</h2>
+      <p>Выбирай роль и получай дополнительные функции на сервере.</p>
+      <div class="roles-grid">
+        <div class="role-card"><div class="role-title">[Легенда]</div><div class="role-desc">Максимальный набор бонусов: эксклюзивный префикс, расширенные команды и приоритетная поддержка.</div></div>
+        <div class="role-card"><div class="role-title">[Випка]</div><div class="role-desc">Улучшенный пакет для комфортной игры: стильный префикс, приятные бонусы и дополнительные возможности.</div></div>
+        <div class="role-card"><div class="role-title">[Игрок]</div><div class="role-desc">Стартовая роль: базовый доступ ко всем основным функциям проекта.</div></div>
+      </div>
+    </section>
+
+    <section class="section glass page" id="contacts">
+      <h2>Наши контакты</h2>
+      <p>Пиши нам по любым вопросам: помощь, сотрудничество и техподдержка.</p>
+      <div class="contacts">
+        <div class="contact-item">Discord: dsc.gg/faceclient</div>
+        <div class="contact-item">Telegram: @faceclient_bot</div>
+        <div class="contact-item">Email: faceclientp@gmail.com</div>
+        <div class="contact-item">VK: vk.com/faceclient</div>
+      </div>
+    </section>
+
+    <section class="section glass page" id="account">
+      <h2>Аккаунт</h2>
+      <p>Локальная авторизация и роли внутри FaceClient.</p>
+
+      <div class="account-wrap" id="authBox">
+        <div class="panel">
+          <label class="label" for="authLogin">Логин</label>
+          <input class="input" id="authLogin" type="text" placeholder="Введите логин">
+
+          <label class="label" for="authPassword">Пароль</label>
+          <input class="input" id="authPassword" type="password" placeholder="Введите пароль">
+
+          <button class="btn" id="authSubmit">Войти / Регистрация</button>
+          <div class="status" id="authStatus">Если логин новый, аккаунт создастся автоматически.</div>
+        </div>
+      </div>
+
+      <div class="account-wrap hidden" id="profileBox">
+        <div class="panel">
+          <div class="profile-top">
+            <img class="avatar" id="avatarPreview" src="" alt="Аватар">
+            <div class="profile-meta">
+              <div class="nick" id="profileNick">Игрок</div>
+              <div class="status-line" id="profileOnline">Статус · -</div>
+            </div>
+          </div>
+
+          <div class="role-line">Роль:</div>
+          <div class="roles-badges" id="profileRolesBadges">
+            <span class="role-badge">Игрок</span>
+          </div>
+
+          <label class="label" for="nickInput">Никнейм</label>
+          <input class="input" id="nickInput" type="text" placeholder="Ваш ник">
+
+          <label class="label" for="avatarFileInput">Сменить аватар</label>
+          <input class="file-input-hidden" id="avatarFileInput" type="file" accept="image/*">
+          <button class="btn file-picker-btn" id="avatarPickBtn" type="button">Загрузить аватарку</button>
+
+          <button class="btn" id="refreshProfileBtn">Обновить данные</button>
+          <button class="btn" id="saveProfile">Сохранить профиль</button>          <div class="status" id="profileStatus"></div>
+
+          <div class="admin-drawer">
+            <button class="btn admin-toggle" id="adminToggleBtn">Админ меню</button>
+            <div class="admin-panel" id="adminPanel">
+              <div class="admin-title">Вход в админ-меню</div>
+              <label class="label" for="adminLogin">Админ логин</label>
+              <input class="input" id="adminLogin" type="text" placeholder="Логин админа">
+
+              <label class="label" for="adminPassword">Админ пароль</label>
+              <input class="input" id="adminPassword" type="password" placeholder="Пароль админа">
+
+              <button class="btn" id="adminEnterBtn">Войти в А.М</button>
+              <div class="status" id="adminEntryStatus"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+    <section class="section glass page hidden" id="admin">
+      <h2>Админ Меню</h2>
+      <p>Управление ролями пользователей FaceClient.</p>
+      <div class="account-wrap">
+        <div class="panel">
+          <label class="label" for="targetUser">Пользователь (логин)</label>
+          <input class="input" id="targetUser" type="text" placeholder="Логин пользователя">
+
+          <label class="label" for="targetRole">Роль</label>
+          <input class="input" id="targetRole" type="text" placeholder="Например: Легенда, Поддержка, Випка">
+
+          <button class="btn" id="giveRoleBtn">Выдать роль</button>
+          <button class="btn" id="clearRoleBtn">Удалить роль</button>
+          <div class="status" id="adminStatus"></div>
+        </div>
+      </div>
+    </section>
+    <footer class="footer">
+      <div class="footer-top">
+        FACECLIENT · подтвержден
+        <svg id="staffIcon" class="staff-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 2l2.2 4.45 4.9.7-3.55 3.46.84 4.89L12 13.4l-4.39 2.1.84-4.89L4.9 7.15l4.9-.7L12 2zm-7 16h14v2H5v-2z"></path>
+        </svg>
+      </div>
+      <div>© 2026 Все права защищены.</div>
+    </footer>
+  </div>
+
+    <script>
+const menuLinks = document.querySelectorAll('.menu a');
+const pages = document.querySelectorAll('.page');
+
+const adminMenuItem = document.getElementById('adminMenuItem');
+const adminPage = document.getElementById('admin');
+
+const authBox = document.getElementById('authBox');
+const profileBox = document.getElementById('profileBox');
+const authLogin = document.getElementById('authLogin');
+const authPassword = document.getElementById('authPassword');
+const authSubmit = document.getElementById('authSubmit');
+const authStatus = document.getElementById('authStatus');
+
+const nickInput = document.getElementById('nickInput');
+const avatarFileInput = document.getElementById('avatarFileInput');
+const avatarPickBtn = document.getElementById('avatarPickBtn');
+const avatarPreview = document.getElementById('avatarPreview');
+const profileNick = document.getElementById('profileNick');
+const profileOnline = document.getElementById('profileOnline');
+const profileRolesBadges = document.getElementById('profileRolesBadges');
+const refreshProfileBtn = document.getElementById('refreshProfileBtn');
+const saveProfile = document.getElementById('saveProfile');
+const topLogoutBtn = document.getElementById('topLogoutBtn');
+const profileStatus = document.getElementById('profileStatus');
+
+const adminToggleBtn = document.getElementById('adminToggleBtn');
+const adminPanel = document.getElementById('adminPanel');
+const adminLogin = document.getElementById('adminLogin');
+const adminPassword = document.getElementById('adminPassword');
+const adminEnterBtn = document.getElementById('adminEnterBtn');
+const adminEntryStatus = document.getElementById('adminEntryStatus');
+
+const targetUser = document.getElementById('targetUser');
+const targetRole = document.getElementById('targetRole');
+const giveRoleBtn = document.getElementById('giveRoleBtn');
+const clearRoleBtn = document.getElementById('clearRoleBtn');
+const adminStatus = document.getElementById('adminStatus');
+
+const staffIcon = document.getElementById('staffIcon');
+
+const SESSION_KEY = 'faceclient_session';
+const ADMIN_SESSION_KEY = 'faceclient_admin_session';
+
+let currentUser = localStorage.getItem(SESSION_KEY) || '';
+let adminSession = localStorage.getItem(ADMIN_SESSION_KEY) === '1';
+let currentProfile = null;
+
+function defaultAvatar(nick) {
+  return 'https://ui-avatars.com/api/?background=0D8ABC&color=fff&name=' + encodeURIComponent(nick || 'FC');
+}
+
+async function apiRequest(url, options = {}) {
+  const config = {
+    method: options.method || 'GET',
+    headers: { 'Content-Type': 'application/json' }
+  };
+
+  if (options.body) {
+    config.body = JSON.stringify(options.body);
+  }
+
+  const response = await fetch(url, config);
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) {
+    throw new Error(data.error || 'Ошибка API');
+  }
+  return data;
+}
+
+function showStatus(el, text, type) {
+  if (!el) return;
+  el.textContent = text;
+  el.className = 'status' + (type ? ' ' + type : '');
+}
+
+function applyAdminAccess() {
+  if (!adminMenuItem || !adminPage) return;
+  adminMenuItem.classList.toggle('hidden', !adminSession);
+  adminPage.classList.toggle('hidden', !adminSession);
+}
+
+function showPage(pageId) {
+  if (pageId === 'admin' && !adminSession) {
+    pageId = 'account';
+  }
+
+  pages.forEach((page) => page.classList.toggle('active', page.id === pageId));
+  menuLinks.forEach((link) => link.classList.toggle('active', link.dataset.page === pageId));
+}
+
+function isAdminRoles(roles) {
+  return (roles || []).some((r) => /админ|admin/i.test(r));
+}
+
+function roleKey(role) {
+  const r = String(role || '').toLowerCase().replace(/\s+/g, ' ').trim();
+  if (r.includes('killua')) return 'killua';
+  if (r.includes('владелец клиента') || r.includes('owner')) return 'owner';
+  if (r.includes('.dev') || r === 'dev' || r.includes('developer')) return 'dev';
+  if (r.includes('руководитель') || r.includes('lead')) return 'lead';
+  if (r.includes('админ') || r.includes('admin')) return 'admin';
+  if (r.includes('куратор') || r.includes('curator')) return 'curator';
+  if (r.includes('поддержка') || r.includes('support')) return 'support';
+  if (r.includes('модератор') || r.includes('moderator')) return 'moderator';
+  if (r.includes('хелпер') || r.includes('helper')) return 'helper';
+  if (r.includes('медиа') || r.includes('media')) return 'media';
+  if (r.includes('бустер') || r.includes('booster')) return 'booster';
+  if (r.includes('легенда') || r.includes('legend')) return 'legend';
+  if (r.includes('випка') || r.includes('vipka') || r === 'vip') return 'vipka';
+  if (r.includes('игрок') || r.includes('player')) return 'player';
+  return 'other';
+}
+
+function roleOrderIndex(role) {
+  const order = ['killua','owner','dev','lead','admin','curator','support','moderator','helper','media','booster','legend','vipka','player'];
+  const key = roleKey(role);
+  const idx = order.indexOf(key);
+  return idx === -1 ? 999 : idx;
+}
+
+function getRoleClass(role) {
+  const key = roleKey(role);
+  if (key === 'admin') return 'role-admin';
+  if (key === 'legend') return 'role-legend';
+  if (key === 'support') return 'role-support';
+  if (key === 'moderator') return 'role-moderator';
+  if (key === 'helper') return 'role-helper';
+  if (key === 'killua') return 'role-killua';
+  if (key === 'owner') return 'role-owner';
+  if (key === 'lead') return 'role-lead';
+  if (key === 'curator') return 'role-curator';
+  if (key === 'booster') return 'role-booster';
+  if (key === 'media') return 'role-media';
+  if (key === 'dev') return 'role-dev';
+  if (key === 'vipka') return 'role-vipka';
+  return '';
+}
+
+async function removeRoleFromCurrent(role) {
+  if (!currentUser) return;
+  try {
+    const data = await apiRequest('/api/profile/remove-role', {
+      method: 'POST',
+      body: { login: currentUser, role }
+    });
+    currentProfile = data.user;
+    updateProfileVisual(currentProfile);
+    showStatus(profileStatus, 'Роль удалена: ' + role, 'ok');
+  } catch (error) {
+    showStatus(profileStatus, error.message, 'error');
+  }
+}
+
+function renderRoles(roles) {
+  profileRolesBadges.innerHTML = '';
+  const source = roles && roles.length ? roles : ['Игрок'];
+  const unique = [...new Set(source.map((r) => String(r || '').trim()).filter(Boolean))];
+  const list = unique.length ? unique : ['Игрок'];
+  const sorted = [...list].sort((a, b) => {
+    const pa = roleOrderIndex(a);
+    const pb = roleOrderIndex(b);
+    if (pa !== pb) return pa - pb;
+    return String(a).localeCompare(String(b), 'ru', { sensitivity: 'base' });
+  });
+
+  sorted.forEach((role) => {
+    const el = document.createElement('span');
+    const roleClass = getRoleClass(role);
+    el.className = 'role-badge' + (roleClass ? ' ' + roleClass : '');
+
+    const roleText = document.createElement('span');
+    roleText.textContent = role;
+    el.appendChild(roleText);
+
+    if (role !== 'Игрок') {
+      const removeBtn = document.createElement('button');
+      removeBtn.type = 'button';
+      removeBtn.className = 'role-remove';
+      removeBtn.textContent = '×';
+      removeBtn.title = 'Удалить роль';
+      removeBtn.addEventListener('click', (event) => {
+        event.stopPropagation();
+        removeRoleFromCurrent(role);
+      });
+      el.appendChild(removeBtn);
+    }
+
+    profileRolesBadges.appendChild(el);
+  });
+
+  staffIcon.classList.toggle('show', isAdminRoles(sorted));
+}
+
+function updateProfileVisual(user) {
+  profileNick.textContent = user.nickname || currentUser;
+  profileOnline.textContent = 'Статус · ' + (user.lastUpdated || '-');
+  renderRoles(user.playerRoles || ['Игрок']);
+}
+
+async function fetchCurrentProfile() {
+  if (!currentUser) return null;
+  const data = await apiRequest('/api/profile/get?login=' + encodeURIComponent(currentUser));
+  return data.user;
+}
+
+async function updateAccountView() {
+  const loggedIn = Boolean(currentUser);
+  authBox.classList.toggle('hidden', loggedIn);
+  profileBox.classList.toggle('hidden', !loggedIn);
+  if (!loggedIn) return;
+
+  try {
+    currentProfile = await fetchCurrentProfile();
+    nickInput.value = currentProfile.nickname || currentUser;
+    avatarPreview.src = currentProfile.avatar || defaultAvatar(currentProfile.nickname || currentUser);
+    avatarPreview.dataset.avatar = avatarPreview.src;
+    updateProfileVisual(currentProfile);
+    showStatus(profileStatus, 'Вы вошли как: ' + currentUser, 'ok');
+  } catch (error) {
+    currentUser = '';
+    currentProfile = null;
+    localStorage.removeItem(SESSION_KEY);
+    authBox.classList.remove('hidden');
+    profileBox.classList.add('hidden');
+    showStatus(authStatus, 'Сессия не найдена. Войди снова.', 'error');
+  }
+}
+
+menuLinks.forEach((link) => {
+  link.addEventListener('click', (event) => {
+    event.preventDefault();
+    showPage(link.dataset.page);
+  });
+});
+
+authSubmit.addEventListener('click', async () => {
+  const login = authLogin.value.trim();
+  const password = authPassword.value.trim();
+
+  if (!login || !password) {
+    showStatus(authStatus, 'Введи логин и пароль.', 'error');
+    return;
+  }
+
+  try {
+    await apiRequest('/api/auth/login', {
+      method: 'POST',
+      body: { login, password }
+    });
+    currentUser = login;
+    localStorage.setItem(SESSION_KEY, currentUser);
+    authLogin.value = '';
+    authPassword.value = '';
+    showStatus(authStatus, 'Успешный вход.', 'ok');
+    await updateAccountView();
+  } catch (error) {
+    showStatus(authStatus, error.message, 'error');
+  }
+});
+
+avatarPickBtn.addEventListener('click', () => {
+  avatarFileInput.click();
+});
+
+avatarFileInput.addEventListener('change', (event) => {
+  const file = event.target.files && event.target.files[0];
+  if (!file) return;
+
+  const reader = new FileReader();
+  reader.onload = () => {
+    avatarPreview.src = String(reader.result || '');
+    avatarPreview.dataset.avatar = avatarPreview.src;
+  };
+  reader.readAsDataURL(file);
+});
+
+refreshProfileBtn.addEventListener('click', async () => {
+  if (!currentUser) {
+    showStatus(profileStatus, 'Сначала войди в аккаунт.', 'error');
+    return;
+  }
+  try {
+    const data = await apiRequest('/api/profile/refresh', {
+      method: 'POST',
+      body: { login: currentUser }
+    });
+    currentProfile = data.user;
+    updateProfileVisual(currentProfile);
+    showStatus(profileStatus, 'Профиль обновлен.', 'ok');
+  } catch (error) {
+    showStatus(profileStatus, error.message, 'error');
+  }
+});
+
+saveProfile.addEventListener('click', async () => {
+  if (!currentUser) {
+    showStatus(profileStatus, 'Сначала войди в аккаунт.', 'error');
+    return;
+  }
+
+  const nickname = nickInput.value.trim();
+  if (!nickname) {
+    showStatus(profileStatus, 'Никнейм не может быть пустым.', 'error');
+    return;
+  }
+
+  try {
+    const data = await apiRequest('/api/profile/save', {
+      method: 'POST',
+      body: {
+        login: currentUser,
+        nickname,
+        avatar: avatarPreview.dataset.avatar || ''
+      }
+    });
+    currentProfile = data.user;
+    updateProfileVisual(currentProfile);
+    showStatus(profileStatus, 'Профиль сохранен.', 'ok');
+  } catch (error) {
+    showStatus(profileStatus, error.message, 'error');
+  }
+});
+
+adminToggleBtn.addEventListener('click', () => {
+  adminPanel.classList.toggle('open');
+});
+
+adminEnterBtn.addEventListener('click', async () => {
+  const inputLogin = adminLogin.value.trim();
+  const inputPassword = adminPassword.value.trim();
+
+  try {
+    await apiRequest('/api/admin/auth', {
+      method: 'POST',
+      body: { adminLogin: inputLogin, adminPassword: inputPassword }
+    });
+    adminSession = true;
+    localStorage.setItem(ADMIN_SESSION_KEY, '1');
+    applyAdminAccess();
+    showStatus(adminEntryStatus, 'Доступ выдан. Переход в админ меню...', 'ok');
+    showPage('admin');
+  } catch (error) {
+    showStatus(adminEntryStatus, 'Неверный админ логин или пароль.', 'error');
+  }
+});
+
+giveRoleBtn.addEventListener('click', async () => {
+  if (!adminSession) {
+    showStatus(adminStatus, 'Нет доступа в админ меню.', 'error');
+    return;
+  }
+
+  const login = targetUser.value.trim();
+  const role = targetRole.value.trim();
+
+  if (!login || !role) {
+    showStatus(adminStatus, 'Укажи логин пользователя и роль.', 'error');
+    return;
+  }
+
+  try {
+    const data = await apiRequest('/api/admin/role/add', {
+      method: 'POST',
+      body: {
+        adminLogin: adminLogin.value.trim(),
+        adminPassword: adminPassword.value.trim(),
+        targetLogin: login,
+        role
+      }
+    });
+
+    if (currentUser === login) {
+      currentProfile = data.user;
+      updateProfileVisual(currentProfile);
+    }
+    showStatus(adminStatus, 'Роль выдана пользователю ' + login + '.', 'ok');
+  } catch (error) {
+    showStatus(adminStatus, error.message, 'error');
+  }
+});
+
+clearRoleBtn.addEventListener('click', async () => {
+  if (!adminSession) {
+    showStatus(adminStatus, 'Нет доступа в админ меню.', 'error');
+    return;
+  }
+
+  const login = targetUser.value.trim();
+  const role = targetRole.value.trim();
+  if (!login) {
+    showStatus(adminStatus, 'Пользователь не найден.', 'error');
+    return;
+  }
+
+  try {
+    const data = await apiRequest('/api/admin/role/remove', {
+      method: 'POST',
+      body: {
+        adminLogin: adminLogin.value.trim(),
+        adminPassword: adminPassword.value.trim(),
+        targetLogin: login,
+        role
+      }
+    });
+
+    if (currentUser === login) {
+      currentProfile = data.user;
+      updateProfileVisual(currentProfile);
+    }
+    showStatus(adminStatus, 'Роль удалена у ' + login + '.', 'ok');
+  } catch (error) {
+    showStatus(adminStatus, error.message, 'error');
+  }
+});
+
+topLogoutBtn.addEventListener('click', () => {
+  currentUser = '';
+  currentProfile = null;
+  localStorage.removeItem(SESSION_KEY);
+  updateAccountView();
+  showStatus(authStatus, 'Вы вышли из аккаунта.', 'ok');
+  showPage('home');
+});
+
+applyAdminAccess();
+updateAccountView();
+
+  </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

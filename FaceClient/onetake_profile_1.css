@@ -1,0 +1,1252 @@
+﻿.avatar_frame {
+  position: absolute !important;
+  transform: scale(1.18);
+  border-radius: 0 !important;
+  z-index: 2;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+.back_content {
+  display: block;
+  filter: grayscale(1);
+  height: 130px;
+  width: auto;
+  background-size: cover !important;
+  background-position: center !important;
+  transition: 0.3s;
+  cursor: pointer;
+  border-radius: 12px;
+  border: 2px solid transparent;
+}
+
+.back_content:hover {
+  transition: 0.3s;
+  filter: none;
+}
+
+.back_content video {
+  width: 100% !important;
+  height: 100%;
+  object-fit: cover;
+  transition: 0.3s;
+  border-radius: 12px;
+  position: relative !important;
+}
+
+input[name="background"]:checked + label {
+  border: 2px solid var(--span);
+  transition: 0.3s;
+  filter: none;
+}
+
+.profile_settings_inputs {
+  display: flex;
+  justify-items: stretch;
+  flex-direction: column;
+  width: 40%;
+  gap: 15px;
+}
+
+.background {
+  position: absolute;
+  visibility: hidden;
+}
+
+.profile_settings_backs_list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(11em, 1fr)) !important;
+  overflow-y: scroll;
+  overflow-x: hidden;
+  height: 450px;
+  margin: 7px 0 10px;
+  width: 100%;
+  grid-gap: 10px;
+  gap: 10px;
+}
+
+/* NEW PROFILES STYLE */
+
+.profile_user_card {
+  overflow: hidden;
+  border-radius: 16px;
+  padding: 5px;
+}
+
+.user_back,
+.user_back video {
+  display: block;
+  width: 100%;
+  height: 8em;
+  border-radius: 11px 11px 0 0;
+  position: relative;
+}
+
+video {
+  position: absolute !important;
+  object-fit: cover;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 10px;
+}
+
+.user_settings {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  right: 25px;
+  bottom: 25px;
+}
+
+.user_settings svg {
+  fill: white;
+  width: 20px;
+  height: 20px;
+  opacity: 0.5;
+  transition: 0.3s;
+}
+
+.user_settings:hover svg {
+  opacity: 1;
+}
+
+.user_socials {
+  width: max-content;
+  display: flex;
+  flex-direction: row;
+  gap: 5px;
+  align-items: center;
+  justify-content: center;
+  padding: 3px 4px;
+  background: var(--transparent);
+  backdrop-filter: blur(6px);
+  border-radius: 25px;
+}
+
+.header_user_info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  height: 100%;
+  padding: 15px;
+  position: relative;
+  justify-content: flex-end;
+}
+
+.social_button,
+.social_button_dsicord {
+  height: 25px;
+  width: 25px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 25px;
+  cursor: pointer;
+}
+
+.social_button svg,
+.social_button_dsicord svg {
+  width: auto;
+  height: 20px;
+  opacity: 0.5;
+  transition: 0.3s;
+}
+
+.social_button:hover svg,
+.social_button_dsicord:hover svg {
+  opacity: 1;
+}
+
+.header_user_info img {
+  position: absolute;
+  left: 6%;
+  height: 80px;
+  width: 80px;
+  border-radius: 4px;
+  bottom: -25%;
+  outline: 5px solid var(--card);
+  box-shadow: inset 5em 5em var(--card), 0px 0px 0px 4px var(--card);
+}
+
+.user_balance {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  background: var(--money-bg);
+  border-radius: 8px;
+  padding: 8px 12px;
+  cursor: pointer;
+  justify-content: center;
+}
+
+.user_sec_block {
+  display: flex !important;
+  flex-direction: row;
+  height: max-content !important;
+  justify-content: flex-end;
+  padding: 15px 20px;
+  gap: 20px;
+}
+
+.user_sec_block img {
+  width: 70px;
+  height: auto;
+  cursor: help;
+}
+
+.balance_info {
+  display: flex;
+}
+
+.balance_count {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--money);
+}
+
+.user_balance svg {
+  width: 16px;
+  height: 16px;
+  fill: var(--money);
+}
+
+.user_menu_short {
+  display: flex;
+  flex-direction: row;
+  gap: 5px;
+  justify-content: space-between;
+}
+
+.user_menu_short a {
+  background: var(--button);
+  border-radius: 8px;
+  padding: 10px;
+  transition: 0.3s;
+  height: 40px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.user_menu_short a svg {
+  width: 20px;
+  height: auto;
+  fill: var(--text-custom);
+}
+
+.a_active {
+  background: rgb(179 121 255 / 5%) !important;
+}
+
+.a_active svg {
+  fill: var(--span) !important;
+}
+
+.user_menu_short a:hover {
+  background: var(--button-hover);
+}
+
+.user_third_block {
+  height: 100% !important;
+  background: var(--transparent);
+  padding: 20px;
+  margin: 0 10px 10px;
+  display: flex !important;
+  flex-direction: column;
+  border-radius: 12px;
+  gap: 15px;
+}
+
+.user_nickname {
+  display: flex;
+  font-size: 20px;
+  font-weight: 700;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  width: max-content;
+}
+
+.user_nickname svg {
+  width: 15px;
+  height: auto;
+  fill: var(--text-default);
+  opacity: 0.1;
+  transition: 0.3s;
+}
+
+.user_nickname:hover svg {
+  opacity: 1;
+}
+
+.user_status_server {
+  color: var(--green);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.user_status {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.status_title {
+  font-size: 11px;
+  opacity: 0.5;
+  color: var(--text-custom);
+}
+
+.status_content {
+  color: var(--text-custom);
+  font-size: 14px;
+}
+
+.user_badge {
+  display: flex;
+  width: max-content;
+  padding: 5px 10px 5px 8px;
+  border-radius: 25px;
+  background: var(--transparent);
+  font-size: 11px;
+  font-weight: 600;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: center;
+}
+
+.user_badge span {
+  display: flex;
+  height: 12px;
+  width: 12px;
+  background: var(--span);
+  border-radius: 25px;
+}
+
+.user_roles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  flex-direction: row;
+}
+
+.badge_player {
+  color: var(--text-custom);
+  background: rgb(152 158 202 / 20%);
+}
+
+.badge_player_circle {
+  background: var(--text-custom) !important;
+}
+
+.badge_admin {
+  color: #3c96ff;
+  background: rgba(60, 150, 255, 0.2);
+}
+
+.badge_admin_circle {
+  background: #3c96ff !important;
+}
+
+.badge_vip {
+  color: #ffe600;
+  background: rgba(255 230 0/ 20%);
+}
+
+.badge_vip_circle {
+  background: #ffe600 !important;
+}
+
+.badge_top-1 {
+  color: var(--top-one);
+  background: rgb(255 219 92 / 20%);
+}
+
+.badge_top-2 {
+  color: var(--top-two);
+  background: rgb(191 224 255 / 20%);
+}
+
+.badge_top-3 {
+  color: var(--top-three);
+  background: rgb(248 167 133 / 20%);
+}
+
+.badge_top_circle-1 {
+  background: var(--top-one) !important;
+}
+
+.badge_top_circle-2 {
+  background: var(--top-two) !important;
+}
+
+.badge_top_circle-3 {
+  background: var(--top-three) !important;
+}
+
+.badge_banned {
+  color: #bf0d0d;
+  background: rgb(191 13 13 / 20%);
+}
+
+.badge_banned_circle {
+  background: #bf0d0d !important;
+}
+
+.clan_badge {
+  padding: 2px 10px;
+  border-radius: 8px;
+  background: linear-gradient(to right, var(--bg-table), var(--card));
+  border: solid 1px #888888;
+  font-size: 12px;
+  font-weight: 600;
+  color: #888888;
+  position: relative;
+  overflow: hidden;
+  transition: .3s;
+}
+
+.clan_badge:hover {
+  border-color: var(--purple);
+  color: var(--purple);
+}
+
+.title_head {
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--text-default);
+  align-items: center;
+}
+
+.title_head svg {
+  width: 22px;
+  height: 22px;
+}
+@media (max-width: 768.9px) {
+  .country_container,
+  .faceit_container,
+  .adm_container,
+  .steam_container,
+  .stats_container {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 5px;
+    background: var(--transparent);
+    padding: 20px;
+    border-radius: 12px;
+    margin: 10px 0;
+  }
+}
+
+@media (min-width: 769px) {
+  .country_container,
+  .faceit_container,
+  .adm_container,
+  .steam_container,
+  .stats_container {
+    display: flex;
+    justify-content: flex-start;
+    align-items: flex-start;
+    gap: 40px;
+    background: var(--transparent);
+    padding: 20px;
+    border-radius: 12px;
+    margin: 10px 0;
+  }
+}
+
+.country_column,
+.faceit_column,
+.adm_column,
+.steam_column,
+.stats_column {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  align-items: flex-start;
+}
+
+.title_column {
+  font-size: 12px;
+  color: var(--text-custom);
+  opacity: 0.5;
+}
+
+@media (max-width: 768px) {
+  .content_column {
+    display: flex;
+    font-size: 12px;
+    font-weight: 500;
+    flex-direction: row;
+    align-items: center;
+    gap: 5px;
+    color: var(--text-custom);
+  }
+}
+
+@media (min-width: 769px) {
+  .content_column {
+    display: flex;
+    font-size: 16px;
+    font-weight: 700;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    color: var(--text-custom);
+  }
+}
+
+.content_column img {
+  width: 24px;
+  height: auto;
+}
+
+.content_column svg {
+  width: 16px;
+  height: auto;
+  fill: var(--text-custom);
+}
+
+@media (max-width: 1299px) {
+  .general_info {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+  }
+}
+
+@media (min-width: 1300px) {
+  .general_info {
+    display: flex;
+    flex-direction: row;
+    gap: 30px;
+  }
+}
+
+.tables_info {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.fill_blocks {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+}
+
+.adm_warn_content {
+  background: var(--transparent);
+  width: 100%;
+  border-radius: 8px;
+  padding: 10px;
+  color: var(--text-custom);
+}
+
+.bans_comms_header li span,
+.bans_comms_content li span,
+.meowcheckcheats_header li span,
+.meowcheckcheats_content li span,
+.transaction_header li span,
+.transaction_content li span {
+  color: var(--text-custom);
+}
+
+.transaction_content li span img {
+  height: 32px;
+  width: auto;
+}
+
+.comms_svg svg,
+.trans_svg svg {
+  fill: var(--text-custom);
+  opacity: 0.5;
+  width: 20px;
+  height: auto;
+}
+
+@media (max-width: 768.9px) {
+  .bans_comms_content li,
+  .transaction_content li {
+    display: grid;
+    grid-template-columns: 1fr 0.6fr;
+    background-color: var(--bg-table);
+    border-radius: 8px;
+    user-select: none;
+    justify-items: start;
+    width: 100%;
+    padding: 15px 20px;
+    font-size: 12px;
+    align-items: center;
+  }
+
+  .meowcheckcheats_content li,
+  .transaction_content li {
+    display: grid;
+    grid-template-columns: 0.5fr 0.6fr;
+    background-color: var(--bg-table);
+    border-radius: 8px;
+    user-select: none;
+    justify-items: start;
+    width: 100%;
+    padding: 15px 20px;
+    font-size: 12px;
+    align-items: center;
+  }
+
+  .bans_comms_header li,
+  .transaction_header li {
+    display: grid;
+    grid-template-columns: 1fr 0.6fr;
+    background-color: var(--transparent);
+    border-radius: 8px;
+    user-select: none;
+    justify-items: start;
+    width: 100%;
+    padding: 10px 20px;
+    font-size: 12px;
+  }
+
+  .meowcheckcheats_header li,
+  .transaction_header li {
+    display: grid;
+    grid-template-columns: 0.5fr 0.6fr;
+    background-color: var(--transparent);
+    border-radius: 8px;
+    user-select: none;
+    justify-items: start;
+    width: 100%;
+    padding: 10px 20px;
+    font-size: 12px;
+  }
+
+  .hide_this {
+    display: none !important;
+  }
+}
+
+@media (min-width: 769px) {
+  .bans_comms_content li,
+  .transaction_content li {
+    display: grid;
+    grid-template-columns: 0.5fr 2fr 0.8fr 0.5fr 0.7fr;
+    background-color: var(--bg-table);
+    border-radius: 8px;
+    user-select: none;
+    justify-items: start;
+    width: 100%;
+    padding: 15px 20px;
+    font-size: 12px;
+    align-items: center;
+  }
+  .meowcheckcheats_content li,
+  .transaction_content li {
+    display: grid;
+    grid-template-columns: 1.2fr 3fr 1.5fr 1.5fr 1.5fr;
+    background-color: var(--bg-table);
+    border-radius: 8px;
+    user-select: none;
+    justify-items: start;
+    width: 100%;
+    padding: 20px 20px;
+    font-size: 12px;
+    align-items: center;
+  }
+  .meowcheckcheats_header li,
+  .transaction_header li {
+    display: grid;
+    grid-template-columns: 1.2fr 3fr 1.5fr 1.5fr 1.5fr;
+    background-color: var(--transparent);
+    border-radius: 8px;
+    user-select: none;
+    justify-items: start;
+    width: 100%;
+    padding: 10px 20px;
+    font-size: 12px;
+  }
+
+
+  .bans_comms_header li,
+  .transaction_header li {
+    display: grid;
+    grid-template-columns: 0.5fr 2fr 0.8fr 0.5fr 0.7fr;
+    background-color: var(--transparent);
+    border-radius: 8px;
+    user-select: none;
+    justify-items: start;
+    width: 100%;
+    padding: 10px 20px;
+    font-size: 12px;
+  }
+
+  .hide_this {
+    display: block;
+  }
+}
+
+.bans_comms_container,
+.meowcheckcheats_content,
+.transaction_container {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.bans_comms_content ul,
+.meowcheckcheats_content ul,
+.transaction_content ul {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  height: 139px;
+  overflow: hidden;
+  overflow-y: scroll;
+}
+
+.exp_badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 10px;
+  background: rgb(152 158 202 / 20%);
+  border-radius: 25px;
+  color: var(--text-custom);
+}
+
+.perm {
+  color: var(--red) !important;
+  background: rgb(255 73 64 / 20%) !important;
+}
+
+.expired {
+  text-decoration: line-through;
+}
+
+.unbanned {
+  color: var(--green) !important;
+  background: rgb(100 206 130 / 20%) !important;
+}
+
+.empty_blocks {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  font-family: "Unbounded";
+  font-weight: 700;
+  border-radius: 12px;
+  width: 100%;
+  border: 1px solid var(--transparent);
+  height: 187px;
+  color: var(--text-custom);
+}
+
+.friends_list {
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(auto-fill, minmax(14em, 1fr)) !important;
+  grid-gap: 0.8rem;
+  gap: 0.8rem;
+  overflow: initial;
+  align-content: flex-start;
+  height: 486px;
+  overflow: hidden;
+  overflow-y: scroll;
+  align-items: center;
+}
+
+.friend_card img {
+  width: 30px;
+  height: 30px;
+  border-radius: 4px;
+}
+
+.friend_card {
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+  align-items: center;
+  background: var(--transparent);
+  padding: 10px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.friend_card:hover {
+  background: var(--grey);
+}
+
+.friend_info {
+  display: flex;
+  flex-direction: column;
+}
+
+.friend_nick {
+  font-size: 14px;
+  color: var(--span);
+}
+
+.friend_lc {
+  font-size: 10px;
+  opacity: 0.5;
+  color: var(--text-custom);
+}
+
+.user_online_status {
+  position: relative;
+  display: none;
+}
+
+.user_online_status::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--green);
+}
+
+.empty_friends {
+  height: 486px;
+  font-size: 20px;
+  font-family: "Unbounded";
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-custom);
+}
+
+.settings_container {
+  display: flex;
+  flex-direction: row;
+  gap: 20px;
+}
+
+.settings_inp_inf {
+  display: flex;
+  flex-direction: column;
+  width: 40%;
+  gap: 10px;
+}
+
+.profile_settings_backs {
+  width: 100%;
+}
+
+.online_pos {
+  position: absolute;
+  left: 15px;
+  top: 20px;
+}
+
+.infoProfile {
+  font-size: 40px;
+  padding: 25px 15px 20px 15px;
+}
+.serverProfile {
+  margin-top: auto;
+  margin-left: auto;
+  padding: 25px 15px;
+}
+.req_g {
+  display: flex;
+  gap: 10px;
+  flex-direction: column;
+}
+.rowProfile {
+display: -ms-flexbox;
+  display: flex;
+  -ms-flex-wrap: wrap;
+  flex-wrap: wrap;
+margin: 0px -5px;
+}
+.infoBlockProfile {
+z-index: 1;
+  display: flex;
+  padding: 25px;
+  gap: 25px;
+  border-radius: 10px;
+  background: radial-gradient(var(--bg-modal), var(--card));
+}
+.infoAvaProfile {
+position: relative;
+}
+.infoBarProfile {
+  display: flex;
+  width: 100%;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+.infoAvaProfile .infoAvaProfileImgFrame {
+  position: absolute;
+  transform: scale(1.17);
+  height: 120px;
+  object-fit: cover;
+}
+.infoAvaProfile .infoAvaProfileImg {
+height: 120px;
+object-fit: cover;
+border-radius: 16px;
+}
+.infoBarProfile .infoNickTimeProfile {
+width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.rangeLevel {
+  position: relative;
+  background: var(--money-bg);
+  width: 100%;
+  height: 25px;
+  margin-top: auto;
+  border-radius: 8px;
+}
+.rangeLevel:before {
+  --width: calc(var(--p)* 1%);
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 100%;
+  border-radius: 8px;
+  background-color: var(--money);
+  z-index: 0;
+  -webkit-animation: load 0.5s forwards linear;
+  animation: load 0.5s forwards linear;
+}
+.rangeLevel:after {
+  counter-reset: progress var(--p);
+  content: counter(progress) "%";
+  color: var(--text-default-invert);
+  position: absolute;
+  font-weight: 700;
+  left: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 1;
+}
+.rangeLabelLevel {
+  display: flex;
+  gap: 5px;
+  padding: 0px 2px;
+  transform: translateY(-130%);
+  text-transform: uppercase;
+  font-size: 12px;
+  justify-content: space-between;
+  align-items: center;
+}
+.rangeLabelLevel div {
+display: flex;
+gap: 5px;
+align-items: center;
+}
+.rangeLabelLevel img {
+height: 20px;
+}
+@-webkit-keyframes load {
+to {
+  width: var(--width);
+}
+}
+@keyframes load {
+to {
+  width: var(--width);
+}
+}
+.user_roles {
+  right: 25px;
+  position: absolute;
+}
+
+.card.menuCard {
+  background: linear-gradient(to right, var(--bg-table), var(--card));
+  border: solid 1px var(--card);
+}
+.menuProfile {
+  display: flex;
+  padding: 20px;
+  flex-direction: column;
+  gap: 7px;
+  padding-top: 30px;
+}
+.menuProfileLink {
+  display: flex;
+  color: var(--text-custom);
+  padding: 0 7px 0 15px;
+  height: 45px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  /* border: 1px solid var(--bg-table); */
+  background: var(--transparent);
+  cursor: pointer;
+  transition: all 0.2s;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  position: relative;
+  justify-content: space-between;
+  overflow: hidden;
+}
+.menuProfileLink:hover {
+  filter: brightness(115%);
+}
+.menuProfileLinkSvg {
+  display: flex;
+  align-items: center;
+  flex-direction: row;
+  gap: 10px;
+}
+.menuProfileLink.activePoint {
+  filter: brightness(115%);
+}
+.menuProfileLinkSvg svg {
+  height: 13px;
+  width: 24px;
+  fill: var(--text-default);
+  transition: .3s;
+}
+.menuProfileLinkName {
+  font-size: 14px;
+  color: var(--text-default);
+}
+.menuProfileLinkDescription {
+  font-size: 12px;
+  opacity: 0.5;
+  color: var(--text-custom);
+}
+.activePoint .menuProfileLinkName {
+  color: var(--text-default);
+}
+.activePoint .menuProfileLinkSvg svg {
+  opacity: 1;
+  width: 24px;
+  height: 13px;
+  fill: var(--text-default);
+}
+.card-container {
+padding: 20px;
+}
+.socialÐ¡ontainer {
+  display: grid;
+  gap: 10px;
+}
+.socialBlock {
+  background: linear-gradient(to right, var(--bg-table), var(--card));
+  border: solid 1px var(--card);
+  height: 90px;
+  border-radius: 16px;
+  padding: 15px 25px;
+  overflow: hidden;
+  display: flex;
+cursor: pointer;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.socialBlock:hover .iconSocial {
+transform: rotate(25deg);
+}
+.socialBlock:hover .descSocial {
+opacity: 1;
+}
+.socialName {
+  display: flex;
+  gap: 5px;
+  width: max-content;
+  font-weight: 600;
+  opacity: 0.5;
+  color: var(--text-custom);
+  transition: 0.3s;
+  align-items: center;
+}
+.socialBlock:hover .socialName {
+  opacity: 1;
+}
+.socialName button {
+  display: flex;
+  font-size: 12px;
+  color: var(--money);
+  background: var(--money-bg);
+  border-radius: 12px;
+  justify-content: center;
+  cursor: pointer;
+}
+.socialSocial {
+  display: flex;
+  gap: 5px;
+  position: relative;
+}
+.iconSocial {
+  top: -75px;
+  right: -40px;
+  position: absolute;
+  z-index: 1;
+  opacity: 0.1;
+  transition: transform 0.3s ease;
+  pointer-events: none;
+}
+.steamInfoMain {
+  color: var(--text-custom);
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 500;
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  vertical-align: middle;
+  align-items: center;
+  z-index: 2;
+}
+.steamImage {
+  border-radius: 5px;
+  width: 30px;
+  height: 30px;
+}
+.nickNameSocial {
+  max-width: 150px;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.descSocial {
+  color: var(--text-custom);
+  opacity: .5;
+  font-size: 10px;
+  font-weight: 500;
+  transition: opacity 0.3s ease;
+}
+.descSocial svg {
+  fill: var(--text-custom);
+  margin-left: 5px;
+  margin-bottom: 3px;
+  height: 8px;
+}
+
+.clanBlock {
+  display: flex;
+  align-items: center;
+  position: relative;
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+  overflow: hidden;
+  height: 90px;
+  border-radius: 16px;
+  padding: 15px 25px;
+  background: linear-gradient(to right, var(--bg-table), var(--card));
+  border: solid 1px var(--card);
+}
+.clanBlock .iconSocial {
+  top: -35px;
+  right: -15px;
+}
+.clanBlockBadge {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+  font-size: 18px;
+  line-height: 1;
+  background: linear-gradient(93.43deg, #584578 0%, #412B67 99.99%);
+  color: var(--text-custom);
+  transition: 0.3s;
+}
+.clanBlockBadgeNum {
+  display: block;
+}
+.clanBlockBody {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.clanBlockNameRow {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.clanBlockType {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-custom);
+  opacity: 0.5;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: rgba(255,255,255,0.05);
+  flex-shrink: 0;
+}
+.clanBlockTag {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-default);
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: rgba(255,255,255,0.06);
+  width: fit-content;
+}
+.clanBlockName {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-default);
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  min-width: 0;
+}
+.clanBlockStats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 5px;
+}
+.clanBlockStat {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 3px;
+  font-size: 10px;
+  color: var(--text-custom);
+  padding: 3px 6px;
+  border-radius: 6px;
+  background: var(--bg-table);
+  font-variant-numeric: tabular-nums;
+}
+.clanBlockStatVal {
+  font-size: 9px;
+  font-weight: 700;
+  color: var(--text-default);
+}
+.clanBlockStatLabel {
+  color: var(--text-custom);
+  opacity: 0.5;
+}
+.clanBlock:hover .iconSocial {
+  transform: rotate(25deg);
+}
